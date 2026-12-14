@@ -1,0 +1,1765 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Campus Service API",
+        "description": "REST API layanan pengaduan fasilitas kampus. Menyediakan autentikasi (register/login), pengelolaan profil, dashboard pengaduan, master data fasilitas dan kategori kerusakan, laporan kerusakan beserta foto, verifikasi laporan oleh admin, serta notifikasi pengguna.",
+        "contact": {
+            "name": "Tim Campus Service",
+            "email": "support@campus-service.test"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000",
+            "description": "Lokal"
+        }
+    ],
+    "paths": {
+        "/api/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Registrasi akun mahasiswa",
+                "description": "Mendaftarkan akun baru dengan role \"user\" dan mengembalikan token Sanctum.",
+                "operationId": "register",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Budi Santoso"
+                                    },
+                                    "nim": {
+                                        "type": "string",
+                                        "maxLength": 20,
+                                        "example": "2021001234"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 100,
+                                        "example": "budi@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "minLength": 6,
+                                        "example": "rahasia123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "rahasia123"
+                                    }
+                                },
+                                "required": [
+                                    "nama",
+                                    "nim",
+                                    "email",
+                                    "password",
+                                    "password_confirmation"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registrasi berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Registrasi berhasil."
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "token": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login pengguna",
+                "description": "Autentikasi dengan email dan kata sandi, mengembalikan token Sanctum.",
+                "operationId": "login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "budi@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "rahasia123"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Login berhasil."
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "token": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Email atau kata sandi salah"
+                    }
+                }
+            }
+        },
+        "/api/me": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Data pengguna aktif",
+                "description": "Mengembalikan data pengguna yang sedang terautentikasi.",
+                "operationId": "me",
+                "responses": {
+                    "200": {
+                        "description": "Data pengguna",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "user": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Logout pengguna",
+                "description": "Menghapus token akses yang sedang digunakan.",
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "Logout berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil keluar."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/dashboard": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Ringkasan dashboard",
+                "description": "Mengembalikan total laporan, ringkasan status, dan 5 laporan terbaru. Untuk admin ditambah total fasilitas, total kategori, dan jumlah notifikasi belum dibaca. User biasa hanya melihat laporannya sendiri.",
+                "operationId": "dashboard-index",
+                "responses": {
+                    "200": {
+                        "description": "Ringkasan dashboard",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "total_laporan": {
+                                            "type": "integer",
+                                            "example": 12
+                                        },
+                                        "ringkasan_status": {
+                                            "type": "object",
+                                            "example": {
+                                                "Menunggu": 5,
+                                                "Diverifikasi": 2,
+                                                "Diproses": 1,
+                                                "Selesai": 4,
+                                                "Ditolak": 0
+                                            }
+                                        },
+                                        "laporan_terbaru": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/fasilitas": {
+            "get": {
+                "tags": [
+                    "Fasilitas"
+                ],
+                "summary": "Daftar fasilitas",
+                "description": "Mengembalikan daftar fasilitas. Secara default berpaginasi (10 per halaman); set parameter all=true untuk mengambil seluruh data.",
+                "operationId": "fasilitas-index",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Pencarian berdasarkan nama fasilitas atau lokasi",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "all",
+                        "in": "query",
+                        "description": "Bila true, kembalikan seluruh data tanpa paginasi",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Nomor halaman untuk paginasi",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar fasilitas"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Fasilitas"
+                ],
+                "summary": "Tambah fasilitas",
+                "description": "Menambahkan fasilitas baru. Hanya dapat diakses oleh admin.",
+                "operationId": "fasilitas-store",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama_fasilitas": {
+                                        "type": "string",
+                                        "maxLength": 150,
+                                        "example": "Gedung A - Lab Komputer"
+                                    },
+                                    "lokasi": {
+                                        "type": "string",
+                                        "maxLength": 150,
+                                        "example": "Lantai 2, Sayap Barat"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "nama_fasilitas",
+                                    "lokasi"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Fasilitas berhasil ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Fasilitas berhasil ditambahkan."
+                                        },
+                                        "fasilitas": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/fasilitas/{fasilitas}": {
+            "get": {
+                "tags": [
+                    "Fasilitas"
+                ],
+                "summary": "Detail fasilitas",
+                "description": "Mengembalikan detail satu fasilitas beserta jumlah laporan terkait.",
+                "operationId": "fasilitas-show",
+                "parameters": [
+                    {
+                        "name": "fasilitas",
+                        "in": "path",
+                        "description": "ID fasilitas",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail fasilitas"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "404": {
+                        "description": "Fasilitas tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Fasilitas"
+                ],
+                "summary": "Perbarui fasilitas",
+                "description": "Memperbarui data fasilitas. Semua field opsional (sometimes). Hanya admin.",
+                "operationId": "fasilitas-update",
+                "parameters": [
+                    {
+                        "name": "fasilitas",
+                        "in": "path",
+                        "description": "ID fasilitas",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama_fasilitas": {
+                                        "type": "string",
+                                        "maxLength": 150
+                                    },
+                                    "lokasi": {
+                                        "type": "string",
+                                        "maxLength": 150
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": false
+                },
+                "responses": {
+                    "200": {
+                        "description": "Fasilitas berhasil diperbarui",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Fasilitas berhasil diperbarui."
+                                        },
+                                        "fasilitas": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "404": {
+                        "description": "Fasilitas tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Fasilitas"
+                ],
+                "summary": "Hapus fasilitas",
+                "description": "Menghapus fasilitas. Gagal (422) bila fasilitas sudah dipakai pada laporan. Hanya admin.",
+                "operationId": "fasilitas-destroy",
+                "parameters": [
+                    {
+                        "name": "fasilitas",
+                        "in": "path",
+                        "description": "ID fasilitas",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fasilitas berhasil dihapus",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Fasilitas berhasil dihapus."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "404": {
+                        "description": "Fasilitas tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Fasilitas masih digunakan pada laporan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/kategori": {
+            "get": {
+                "tags": [
+                    "Kategori"
+                ],
+                "summary": "Daftar kategori",
+                "description": "Mengembalikan daftar kategori kerusakan. Secara default berpaginasi (10 per halaman); set parameter all=true untuk mengambil seluruh data.",
+                "operationId": "kategori-index",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Pencarian berdasarkan nama kategori",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "all",
+                        "in": "query",
+                        "description": "Bila true, kembalikan seluruh data tanpa paginasi",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Nomor halaman untuk paginasi",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar kategori"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Kategori"
+                ],
+                "summary": "Tambah kategori",
+                "description": "Menambahkan kategori kerusakan baru. Hanya dapat diakses oleh admin.",
+                "operationId": "kategori-store",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama_kategori": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Kerusakan Elektrikal"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "nama_kategori"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Kategori berhasil ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Kategori berhasil ditambahkan."
+                                        },
+                                        "kategori": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/kategori/{kategori}": {
+            "get": {
+                "tags": [
+                    "Kategori"
+                ],
+                "summary": "Detail kategori",
+                "description": "Mengembalikan detail satu kategori beserta jumlah laporan terkait.",
+                "operationId": "kategori-show",
+                "parameters": [
+                    {
+                        "name": "kategori",
+                        "in": "path",
+                        "description": "ID kategori",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail kategori"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "404": {
+                        "description": "Kategori tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Kategori"
+                ],
+                "summary": "Perbarui kategori",
+                "description": "Memperbarui data kategori. Semua field opsional (sometimes). Hanya admin.",
+                "operationId": "kategori-update",
+                "parameters": [
+                    {
+                        "name": "kategori",
+                        "in": "path",
+                        "description": "ID kategori",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama_kategori": {
+                                        "type": "string",
+                                        "maxLength": 100
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": false
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kategori berhasil diperbarui",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Kategori berhasil diperbarui."
+                                        },
+                                        "kategori": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "404": {
+                        "description": "Kategori tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Kategori"
+                ],
+                "summary": "Hapus kategori",
+                "description": "Menghapus kategori. Gagal (422) bila kategori sudah dipakai pada laporan. Hanya admin.",
+                "operationId": "kategori-destroy",
+                "parameters": [
+                    {
+                        "name": "kategori",
+                        "in": "path",
+                        "description": "ID kategori",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Kategori berhasil dihapus",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Kategori berhasil dihapus."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "404": {
+                        "description": "Kategori tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Kategori masih digunakan pada laporan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/laporan": {
+            "get": {
+                "tags": [
+                    "Laporan"
+                ],
+                "summary": "Daftar laporan",
+                "description": "Mengembalikan daftar laporan berpaginasi. User biasa hanya melihat laporannya sendiri, admin melihat seluruh laporan. Mendukung pencarian dan filter status/kategori/fasilitas.",
+                "operationId": "laporan-index",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Pencarian pada judul atau deskripsi",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter status laporan",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "Menunggu",
+                                "Diverifikasi",
+                                "Diproses",
+                                "Selesai",
+                                "Ditolak"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kategori_id",
+                        "in": "query",
+                        "description": "Filter berdasarkan ID kategori",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "fasilitas_id",
+                        "in": "query",
+                        "description": "Filter berdasarkan ID fasilitas",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Jumlah item per halaman (1-50, default 10)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Nomor halaman",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar laporan"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Laporan"
+                ],
+                "summary": "Buat laporan",
+                "description": "Membuat laporan kerusakan baru. Status awal selalu \"Menunggu\". Dapat menyertakan satu atau beberapa foto (foto[]).",
+                "operationId": "laporan-store",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "judul": {
+                                        "type": "string",
+                                        "maxLength": 150,
+                                        "example": "Lampu ruang kelas mati"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "example": "Lampu di ruang 201 mati sejak pagi."
+                                    },
+                                    "fasilitas_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "kategori_id": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "foto": {
+                                        "type": "array",
+                                        "description": "Berkas foto (boleh lebih dari satu, dikirim sebagai foto[])",
+                                        "nullable": true,
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "judul",
+                                    "deskripsi",
+                                    "fasilitas_id",
+                                    "kategori_id"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Laporan berhasil dibuat",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Laporan berhasil dibuat."
+                                        },
+                                        "laporan": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/laporan/{laporan}": {
+            "get": {
+                "tags": [
+                    "Laporan"
+                ],
+                "summary": "Detail laporan",
+                "description": "Mengembalikan detail laporan beserta foto, data verifikasi, dan riwayat status. Hanya pemilik atau admin.",
+                "operationId": "laporan-show",
+                "parameters": [
+                    {
+                        "name": "laporan",
+                        "in": "path",
+                        "description": "ID laporan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail laporan"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Tidak berhak melihat laporan ini"
+                    },
+                    "404": {
+                        "description": "Laporan tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Laporan"
+                ],
+                "summary": "Perbarui laporan",
+                "description": "Memperbarui laporan milik sendiri. Hanya dapat dilakukan saat status laporan \"Menunggu\". Bisa menambah foto baru dan menghapus foto lama.",
+                "operationId": "laporan-update",
+                "parameters": [
+                    {
+                        "name": "laporan",
+                        "in": "path",
+                        "description": "ID laporan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "judul": {
+                                        "type": "string",
+                                        "maxLength": 150
+                                    },
+                                    "deskripsi": {
+                                        "type": "string"
+                                    },
+                                    "fasilitas_id": {
+                                        "type": "integer"
+                                    },
+                                    "kategori_id": {
+                                        "type": "integer"
+                                    },
+                                    "foto": {
+                                        "type": "array",
+                                        "description": "Foto tambahan (boleh lebih dari satu, dikirim sebagai foto[])",
+                                        "nullable": true,
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    },
+                                    "hapus_foto": {
+                                        "type": "array",
+                                        "description": "Daftar ID foto laporan yang ingin dihapus (dikirim sebagai hapus_foto[])",
+                                        "nullable": true,
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": false
+                },
+                "responses": {
+                    "200": {
+                        "description": "Laporan berhasil diperbarui",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Laporan berhasil diperbarui."
+                                        },
+                                        "laporan": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Tidak berhak mengubah laporan ini"
+                    },
+                    "404": {
+                        "description": "Laporan tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal / laporan tidak berstatus Menunggu"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Laporan"
+                ],
+                "summary": "Hapus laporan",
+                "description": "Menghapus laporan milik sendiri beserta fotonya. Hanya dapat dilakukan saat status laporan \"Menunggu\".",
+                "operationId": "laporan-destroy",
+                "parameters": [
+                    {
+                        "name": "laporan",
+                        "in": "path",
+                        "description": "ID laporan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan berhasil dihapus",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Laporan berhasil dihapus."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Tidak berhak menghapus laporan ini"
+                    },
+                    "404": {
+                        "description": "Laporan tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Laporan tidak berstatus Menunggu"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/notifikasi": {
+            "get": {
+                "tags": [
+                    "Notifikasi"
+                ],
+                "summary": "Daftar notifikasi",
+                "description": "Mengembalikan jumlah notifikasi belum dibaca dan daftar notifikasi milik pengguna aktif (berpaginasi 15 per halaman).",
+                "operationId": "notifikasi-index",
+                "parameters": [
+                    {
+                        "name": "unread",
+                        "in": "query",
+                        "description": "Bila true, hanya tampilkan notifikasi yang belum dibaca",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Nomor halaman",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar notifikasi",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "belum_dibaca": {
+                                            "type": "integer",
+                                            "example": 3
+                                        },
+                                        "notifikasi": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/notifikasi/{notifikasi}/read": {
+            "patch": {
+                "tags": [
+                    "Notifikasi"
+                ],
+                "summary": "Tandai notifikasi sudah dibaca",
+                "description": "Menandai satu notifikasi sebagai sudah dibaca. Hanya pemilik notifikasi.",
+                "operationId": "notifikasi-mark-read",
+                "parameters": [
+                    {
+                        "name": "notifikasi",
+                        "in": "path",
+                        "description": "ID notifikasi",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Notifikasi ditandai sudah dibaca",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Notifikasi ditandai sudah dibaca."
+                                        },
+                                        "notifikasi": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Tidak berhak mengakses notifikasi ini"
+                    },
+                    "404": {
+                        "description": "Notifikasi tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/notifikasi/read-all": {
+            "patch": {
+                "tags": [
+                    "Notifikasi"
+                ],
+                "summary": "Tandai semua notifikasi sudah dibaca",
+                "description": "Menandai seluruh notifikasi milik pengguna aktif sebagai sudah dibaca.",
+                "operationId": "notifikasi-mark-all-read",
+                "responses": {
+                    "200": {
+                        "description": "Semua notifikasi ditandai sudah dibaca",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Semua notifikasi ditandai sudah dibaca."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/profile": {
+            "get": {
+                "tags": [
+                    "Profil"
+                ],
+                "summary": "Tampilkan profil",
+                "description": "Mengembalikan data profil pengguna yang sedang login.",
+                "operationId": "profile-show",
+                "responses": {
+                    "200": {
+                        "description": "Data profil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "user": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Profil"
+                ],
+                "summary": "Perbarui profil (PUT)",
+                "description": "Memperbarui data profil pengguna aktif. Semua field bersifat opsional (sometimes). Mendukung unggah foto profil.",
+                "operationId": "profile-update-put",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Budi Santoso"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 100,
+                                        "example": "budi@example.com"
+                                    },
+                                    "nim": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 20,
+                                        "example": "2021001234"
+                                    },
+                                    "foto_profil": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "nullable": true
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true,
+                                        "minLength": 6
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": false
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diperbarui",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Profil berhasil diperbarui."
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Profil"
+                ],
+                "summary": "Perbarui profil (POST)",
+                "description": "Alias POST untuk memperbarui profil pengguna aktif (sama seperti PUT). Berguna saat klien perlu mengirim multipart/form-data berisi file foto.",
+                "operationId": "profile-update-post",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Budi Santoso"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 100,
+                                        "example": "budi@example.com"
+                                    },
+                                    "nim": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 20,
+                                        "example": "2021001234"
+                                    },
+                                    "foto_profil": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "nullable": true
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true,
+                                        "minLength": 6
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": false
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diperbarui",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Profil berhasil diperbarui."
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/laporan/{laporan}/verifikasi": {
+            "get": {
+                "tags": [
+                    "Verifikasi"
+                ],
+                "summary": "Riwayat verifikasi laporan",
+                "description": "Mengembalikan daftar riwayat verifikasi sebuah laporan beserta data admin yang memverifikasi. Hanya pemilik laporan atau admin.",
+                "operationId": "verifikasi-index",
+                "parameters": [
+                    {
+                        "name": "laporan",
+                        "in": "path",
+                        "description": "ID laporan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Riwayat verifikasi"
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Tidak berhak melihat data laporan ini"
+                    },
+                    "404": {
+                        "description": "Laporan tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Verifikasi"
+                ],
+                "summary": "Verifikasi laporan",
+                "description": "Menetapkan status baru sebuah laporan, mencatat riwayat status, dan mengirim notifikasi kepada pelapor. Hanya admin.",
+                "operationId": "verifikasi-store",
+                "parameters": [
+                    {
+                        "name": "laporan",
+                        "in": "path",
+                        "description": "ID laporan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status_baru": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Menunggu",
+                                            "Diverifikasi",
+                                            "Diproses",
+                                            "Selesai",
+                                            "Ditolak"
+                                        ],
+                                        "example": "Diproses"
+                                    },
+                                    "catatan": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Sedang ditangani tim teknis."
+                                    }
+                                },
+                                "required": [
+                                    "status_baru"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Laporan berhasil diverifikasi",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Laporan berhasil diverifikasi dan status diperbarui."
+                                        },
+                                        "laporan": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi"
+                    },
+                    "403": {
+                        "description": "Akses khusus admin"
+                    },
+                    "404": {
+                        "description": "Laporan tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Masukkan token dari /api/login",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Registrasi, login, logout, dan data pengguna aktif."
+        },
+        {
+            "name": "Profil",
+            "description": "Melihat dan memperbarui profil pengguna yang sedang login."
+        },
+        {
+            "name": "Dashboard",
+            "description": "Ringkasan statistik pengaduan."
+        },
+        {
+            "name": "Fasilitas",
+            "description": "Master data fasilitas kampus."
+        },
+        {
+            "name": "Kategori",
+            "description": "Master data kategori kerusakan."
+        },
+        {
+            "name": "Laporan",
+            "description": "Pengaduan kerusakan fasilitas beserta foto."
+        },
+        {
+            "name": "Verifikasi",
+            "description": "Riwayat dan proses verifikasi status laporan oleh admin."
+        },
+        {
+            "name": "Notifikasi",
+            "description": "Notifikasi perkembangan laporan untuk pengguna."
+        }
+    ]
+}
