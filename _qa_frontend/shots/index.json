@@ -1,0 +1,74 @@
+[
+  {
+    "name": "00-splash",
+    "label": "Splash Screen (Layar Pembuka)"
+  },
+  {
+    "name": "01-halaman-login",
+    "label": "Halaman Login"
+  },
+  {
+    "name": "02-halaman-registrasi",
+    "label": "Halaman Registrasi Mahasiswa"
+  },
+  {
+    "name": "03-dashboard-mahasiswa",
+    "label": "Dashboard Mahasiswa"
+  },
+  {
+    "name": "04-daftar-laporan-mahasiswa",
+    "label": "Daftar Laporan (Laporan Saya)"
+  },
+  {
+    "name": "05-detail-laporan",
+    "label": "Detail Laporan"
+  },
+  {
+    "name": "06-form-buat-laporan",
+    "label": "Form Buat Laporan"
+  },
+  {
+    "name": "07-riwayat-pengaduan",
+    "label": "Riwayat Pengaduan"
+  },
+  {
+    "name": "08-notifikasi",
+    "label": "Notifikasi"
+  },
+  {
+    "name": "09-profil",
+    "label": "Profil Pengguna"
+  },
+  {
+    "name": "10-dashboard-admin",
+    "label": "Dashboard Admin"
+  },
+  {
+    "name": "11-semua-laporan-admin",
+    "label": "Daftar Semua Laporan (Admin)"
+  },
+  {
+    "name": "12-detail-laporan-admin",
+    "label": "Detail Laporan (Admin)"
+  },
+  {
+    "name": "13-kelola-fasilitas",
+    "label": "Kelola Data Fasilitas"
+  },
+  {
+    "name": "14-kelola-kategori",
+    "label": "Kelola Data Kategori Kerusakan"
+  },
+  {
+    "name": "15-notifikasi-admin",
+    "label": "Notifikasi (Admin)"
+  },
+  {
+    "name": "16-profil-admin",
+    "label": "Profil Admin"
+  },
+  {
+    "name": "17-verifikasi-status",
+    "label": "Verifikasi & Ubah Status Laporan"
+  }
+]

@@ -1,0 +1,457 @@
+TOTAL PAGES: 20
+
+
+===== PAGE 1 =====
+DOKUMEN PERANCANGAN APLIKASI
+CAMPUS SERVICE
+Aplikasi Pengaduan dan Pemeliharaan Fasilitas Kampus
+Mini Project Mata Kuliah Mobile Programming – 2026
+Flutter • Laravel • MySQL
+Disusun oleh Kelompok 1:
+1. Hanifatul Khoir
+2. Nurul Lailatus Sholekah
+3. Dimas Ferdiansyah
+2026
+
+===== PAGE 2 =====
+DAFTAR ISI
+BAB I – IDENTIFIKASI PERMASALAHAN . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.1 Latar Belakang . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Identifikasi Masalah . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.3 Solusi yang Ditawarkan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+BAB II – DESKRIPSI DAN TUJUAN APLIKASI . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.1 Deskripsi Aplikasi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 Tujuan Aplikasi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.3 Manfaat . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.4 Ruang Lingkup dan Teknologi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+BAB III – ANALISIS KEBUTUHAN SISTEM . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.1 Analisis Pengguna . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.2 Kebutuhan Fungsional . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.3 Kebutuhan Non-Fungsional . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.4 Kebutuhan Perangkat . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+BAB IV – PENJELASAN FITUR APLIKASI . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.1 Daftar Fitur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.2 Alur Status Laporan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+BAB V – PERANCANGAN SISTEM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.1 Use Case Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.2 Activity Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+BAB VI – PERANCANGAN DATABASE . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+6.1 Entity Relationship Diagram (ERD) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+6.2 Struktur Tabel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+6.3 Aturan Integritas Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+BAB VII – PENUTUP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+7.1 Kesimpulan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+7.2 Rencana Tahap Implementasi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 2
+
+===== PAGE 3 =====
+BAB I
+IDENTIFIKASI PERMASALAHAN
+1.1 Latar Belakang
+Perguruan tinggi memiliki banyak fasilitas yang digunakan setiap hari oleh mahasiswa, dosen, dan
+tenaga kependidikan, seperti ruang kelas, laboratorium, toilet, perpustakaan, jaringan internet,
+instalasi listrik, dan area parkir. Penggunaan yang intensif membuat fasilitas tersebut rentan
+mengalami kerusakan, sehingga pemeliharaan yang cepat dan terkoordinasi menjadi kebutuhan
+yang penting.
+Pada banyak kampus, pelaporan kerusakan fasilitas umumnya masih dilakukan secara manual,
+misalnya menyampaikan secara lisan kepada petugas, mengirim pesan melalui grup percakapan,
+atau mengisi formulir kertas. Cara tersebut sulit didokumentasikan dan menyulitkan pelapor
+maupun pengelola untuk mengetahui perkembangan penanganan sebuah laporan.
+Berdasarkan kondisi tersebut, diperlukan sebuah aplikasi mobile yang memungkinkan mahasiswa
+menyampaikan pengaduan kerusakan fasilitas secara terstruktur, lengkap dengan foto sebagai bukti,
+serta memungkinkan pengelola kampus memverifikasi dan memantau tindak lanjutnya dalam satu
+sistem terpusat.
+1.2 Identifikasi Masalah
+Dari latar belakang di atas, permasalahan yang diidentifikasi adalah sebagai berikut.
+1. Pelaporan tidak terstruktur dan tersebar di berbagai kanal, sehingga laporan mudah terlewat atau
+terduplikasi.
+2. Laporan sering tidak disertai bukti visual maupun informasi lokasi dan jenis kerusakan yang
+jelas.
+3. Pelapor tidak dapat memantau status tindak lanjut laporannya.
+4. Pengelola kesulitan memverifikasi, memprioritaskan, dan merekap laporan yang masuk.
+5. Tidak ada riwayat pengaduan yang terdokumentasi sebagai bahan evaluasi pemeliharaan
+fasilitas.
+6. Data fasilitas dan kategori kerusakan belum terpusat sehingga pengelompokan laporan tidak
+seragam.
+1.3 Solusi yang Ditawarkan
+Campus Service adalah aplikasi mobile pengaduan dan pemeliharaan fasilitas kampus. Mahasiswa
+dapat membuat laporan kerusakan beserta foto, memilih fasilitas dan kategori kerusakan, serta
+memantau perkembangan laporan melalui status dan notifikasi. Admin mengelola data fasilitas dan
+kategori, memverifikasi laporan, dan memperbarui status penanganan. Seluruh data tersimpan
+terpusat sehingga riwayat pengaduan dapat ditelusuri kapan saja.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 3
+
+===== PAGE 4 =====
+BAB II
+DESKRIPSI DAN TUJUAN APLIKASI
+2.1 Deskripsi Aplikasi
+Campus Service adalah aplikasi berbasis mobile yang dikembangkan dengan Flutter untuk sisi
+pengguna, Laravel sebagai backend (REST API), dan MySQL sebagai basis data. Aplikasi memiliki
+dua jenis pengguna, yaitu User (mahasiswa) dan Admin (pengelola fasilitas kampus). User
+berperan sebagai pelapor, sedangkan Admin berperan sebagai pengelola data dan penanggung jawab
+verifikasi serta tindak lanjut laporan.
+2.2 Tujuan Aplikasi
+Tujuan umum: menyediakan sarana pengaduan dan pemantauan pemeliharaan fasilitas kampus
+yang terstruktur, transparan, dan mudah diakses melalui perangkat mobile.
+Tujuan khusus:
+• Mempermudah mahasiswa melaporkan kerusakan fasilitas lengkap dengan foto dan informasi
+lokasi.
+• Menyediakan pemantauan status laporan secara langsung melalui status, notifikasi, dan riwayat
+pengaduan.
+• Membantu Admin memverifikasi, mengelola, dan merekap laporan serta data fasilitas secara
+terpusat.
+• Menghasilkan dokumentasi pengaduan yang dapat menjadi dasar evaluasi pemeliharaan
+fasilitas.
+2.3 Manfaat
+• Bagi mahasiswa: proses pelaporan lebih mudah dan status penanganan dapat dipantau.
+• Bagi pengelola kampus: laporan terkumpul pada satu sistem sehingga lebih mudah
+diverifikasi, diprioritaskan, dan direkap.
+• Bagi pengembang: rancangan ini menjadi acuan terstruktur pada tahap implementasi.
+2.4 Ruang Lingkup dan Teknologi
+Perancangan ini mencakup analisis kebutuhan, perancangan sistem (use case dan activity diagram),
+serta perancangan database (ERD dan struktur tabel). Implementasi kode belum menjadi bagian dari
+tahap ini. Arsitektur yang digunakan adalah sebagai berikut.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 4
+
+===== PAGE 5 =====
+Tabel 2.1 Arsitektur aplikasi
+Lapisan Teknologi Peran
+Aplikasi mobile Flutter (Dart) Antarmuka pengguna untuk User dan Admin; berkomunikasi
+dengan backend melalui REST API.
+Backend Laravel (PHP) Autentikasi, otorisasi berdasarkan peran, logika bisnis, pengelolaan
+berkas foto, dan penyediaan REST API.
+Database MySQL Penyimpanan data pengguna, fasilitas, kategori, laporan, foto,
+verifikasi, notifikasi, dan riwayat status.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 5
+
+===== PAGE 6 =====
+BAB III
+ANALISIS KEBUTUHAN SISTEM
+3.1 Analisis Pengguna
+Tabel 3.1 Aktor sistem
+Aktor Deskripsi Hak Akses Utama
+User (Mahasiswa) Mahasiswa kampus yang Registrasi dan login, membuat laporan, melihat dan
+melaporkan kerusakan fasilitas. mencari laporan, mengedit dan menghapus laporan
+milik sendiri, melihat riwayat dan notifikasi,
+mengelola profil.
+Admin Pengelola fasilitas kampus yang Login, melihat dashboard dan seluruh laporan,
+menangani laporan. mengelola data fasilitas dan kategori kerusakan,
+memverifikasi laporan, mengubah status, dan
+mengirim notifikasi perkembangan.
+3.2 Kebutuhan Fungsional
+Tabel 3.2 Kebutuhan fungsional
+Kode Aktor Kebutuhan
+KF-01 User Sistem dapat melakukan registrasi dan login mahasiswa serta membedakan hak
+akses berdasarkan peran.
+KF-02 User, Admin Sistem menampilkan dashboard pengaduan berisi ringkasan jumlah laporan per
+status dan laporan terbaru.
+KF-03 Admin, User Sistem menyediakan data kategori kerusakan yang dapat dipilih saat membuat
+laporan.
+KF-04 User Sistem memungkinkan User membuat laporan kerusakan beserta satu atau lebih
+foto.
+KF-05 User, Admin Sistem menampilkan daftar laporan dan halaman detail laporan.
+KF-06 User Sistem memungkinkan User mengedit dan menghapus laporan milik sendiri.
+KF-07 User, Admin Sistem menyediakan pencarian dan filter laporan berdasarkan kata kunci, status,
+kategori, dan fasilitas.
+KF-08 Admin Sistem memungkinkan Admin mengelola data fasilitas (tambah, ubah, hapus, lihat).
+KF-09 Admin Sistem memungkinkan Admin memverifikasi laporan dan mengubah status laporan.
+KF-10 User, Admin Sistem mengirim notifikasi perkembangan laporan kepada User saat status berubah.
+KF-11 User Sistem menyimpan dan menampilkan riwayat pengaduan milik User.
+KF-12 User, Admin Sistem memungkinkan pengguna melihat dan memperbarui profil.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 6
+
+===== PAGE 7 =====
+3.3 Kebutuhan Non-Fungsional
+Tabel 3.3 Kebutuhan non-fungsional
+Aspek Kebutuhan
+Keamanan Autentikasi berbasis token (misalnya Laravel Sanctum), kata sandi disimpan dalam
+bentuk hash, dan otorisasi berdasarkan peran sehingga User tidak dapat mengakses
+fungsi Admin.
+Kemudahan penggunaan Antarmuka sederhana, alur pembuatan laporan singkat, dan pesan kesalahan yang jelas.
+Performa Aplikasi tetap responsif pada koneksi seluler umum; daftar laporan ditampilkan secara
+bertahap (pagination) dan ukuran foto dibatasi.
+Integritas data Relasi antartabel dijaga dengan primary key dan foreign key; email dan NIM bersifat
+unik.
+Kompatibilitas Aplikasi Flutter dapat dijalankan pada perangkat Android dan iOS.
+Keterpeliharaan Backend menggunakan struktur Laravel (migration, model, controller) dan REST API
+yang terdokumentasi.
+3.4 Kebutuhan Perangkat
+Tabel 3.4 Kebutuhan perangkat
+Kategori Kebutuhan
+Perangkat lunak Flutter SDK dan Dart; PHP dan Composer dengan framework Laravel; MySQL;
+Git/GitHub; Postman untuk pengujian API; Android Studio atau VS Code.
+Perangkat keras Komputer/laptop pengembang, perangkat Android atau emulator untuk pengujian, serta
+server atau hosting untuk backend dan database.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 7
+
+===== PAGE 8 =====
+BAB IV
+PENJELASAN FITUR APLIKASI
+4.1 Daftar Fitur
+Aplikasi Campus Service memiliki 12 fitur utama yang dirangkum pada tabel berikut.
+Tabel 4.1 Fitur aplikasi
+No Fitur Aktor Penjelasan Tabel Terkait
+1 Registrasi dan login User Mahasiswa membuat akun (nama, NIM, email, users
+mahasiswa kata sandi) dan masuk ke aplikasi. Sistem
+menentukan tampilan sesuai peran (User atau
+Admin).
+2 Dashboard pengaduan User, Halaman utama berisi ringkasan jumlah laporan laporan
+Admin per status dan daftar laporan terbaru. User
+melihat laporannya, Admin melihat seluruh
+laporan.
+3 Data kategori Admin, Daftar kategori kerusakan (misalnya listrik, air, kategori_kerusakan
+kerusakan User pendingin ruangan, furnitur, jaringan) yang
+dikelola Admin dan dipilih User saat melapor.
+4 Membuat laporan User User memilih fasilitas dan kategori, mengisi laporan,
+beserta foto judul dan deskripsi, lalu mengunggah foto foto_laporan
+kerusakan. Laporan baru berstatus Menunggu.
+5 Melihat daftar dan User, Daftar laporan menampilkan judul, fasilitas, laporan,
+detail laporan Admin kategori, dan status. Halaman detail foto_laporan
+menampilkan deskripsi, foto, dan
+perkembangan status.
+6 Mengedit dan User User dapat mengubah atau menghapus laporan laporan,
+menghapus laporan yang dibuatnya sendiri selama laporan masih foto_laporan
+milik sendiri berstatus Menunggu (aturan yang diusulkan).
+7 Pencarian dan filter User, Pencarian berdasarkan kata kunci serta filter laporan
+laporan Admin berdasarkan status, kategori, dan fasilitas.
+8 Admin mengelola Admin Admin menambah, mengubah, menghapus, dan fasilitas
+data fasilitas melihat data fasilitas (nama, lokasi, deskripsi).
+9 Admin memverifikasi Admin Admin memeriksa laporan, lalu menetapkan verifikasi_laporan,
+dan mengubah status status Diverifikasi, Diproses, Selesai, atau riwayat_status,
+laporan Ditolak disertai catatan. laporan
+10 Notifikasi User, Setiap perubahan status memicu notifikasi notifikasi
+perkembangan Admin kepada User pelapor. Pengiriman dapat
+laporan dikembangkan dengan layanan push
+notification.
+11 Riwayat pengaduan User User melihat seluruh laporan yang pernah laporan,
+dibuat beserta jejak perubahan status setiap riwayat_status
+laporan.
+12 Profil pengguna User, Pengguna melihat dan memperbarui nama, users
+Admin email, foto profil, dan kata sandi.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 8
+
+===== PAGE 9 =====
+4.2 Alur Status Laporan
+Setiap laporan memiliki status yang berubah mengikuti proses penanganan. Perubahan status
+dilakukan oleh Admin dan setiap perubahan dicatat pada riwayat status serta memicu notifikasi.
+Tabel 4.2 Status laporan
+Status Arti
+Menunggu Laporan baru dibuat User dan belum diperiksa Admin (status awal).
+Diverifikasi Admin telah memeriksa dan menyatakan laporan valid.
+Diproses Laporan sedang ditangani oleh pihak pemeliharaan.
+Selesai Perbaikan telah selesai dilakukan.
+Ditolak Laporan dinyatakan tidak valid atau tidak dapat ditindaklanjuti, disertai catatan alasan.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 9
+
+===== PAGE 10 =====
+BAB V
+PERANCANGAN SISTEM
+5.1 Use Case Diagram
+Use case diagram menggambarkan interaksi antara dua aktor, yaitu User dan Admin, dengan
+fungsi-fungsi pada sistem Campus Service. UC-02 sampai UC-04 digunakan bersama oleh kedua
+aktor. UC-05 memperluas (extend) UC-04, UC-06 termasuk (include) dalam UC-07, dan UC-16
+termasuk (include) dalam UC-15.
+Gambar 5.1 Use Case Diagram Campus Service
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 10
+
+===== PAGE 11 =====
+Tabel 5.1 Daftar use case
+Kode Use Case Aktor Deskripsi
+UC-01 Registrasi User Mahasiswa membuat akun baru.
+UC-02 Login User, Admin Pengguna masuk ke aplikasi dengan email
+dan kata sandi.
+UC-03 Melihat Dashboard Pengaduan User, Admin Melihat ringkasan dan laporan terbaru.
+UC-04 Melihat Daftar dan Detail Laporan User, Admin Melihat daftar laporan dan detail setiap
+laporan.
+UC-05 Mencari dan Filter Laporan User, Admin Memperluas UC-04 dengan pencarian dan
+filter.
+UC-06 Mengunggah Foto User Bagian dari pembuatan laporan (include
+UC-07).
+UC-07 Membuat Laporan Kerusakan User Membuat laporan kerusakan fasilitas.
+UC-08 Mengedit dan Menghapus Laporan User Mengubah atau menghapus laporan milik
+Sendiri sendiri.
+UC-09 Melihat Riwayat Pengaduan User Melihat laporan terdahulu dan perubahan
+statusnya.
+UC-10 Menerima Notifikasi User Menerima notifikasi perkembangan laporan.
+UC-11 Mengelola Profil User Melihat dan memperbarui profil.
+UC-12 Mengelola Data Fasilitas Admin Menambah, mengubah, menghapus data
+fasilitas.
+UC-13 Mengelola Data Kategori Kerusakan Admin Menambah, mengubah, menghapus kategori
+kerusakan.
+UC-14 Memverifikasi Laporan Admin Memeriksa keabsahan laporan masuk.
+UC-15 Mengubah Status Laporan Admin Memperbarui status penanganan laporan.
+UC-16 Mengirim Notifikasi Perkembangan Admin (via sistem) Bagian dari perubahan status (include
+UC-15).
+5.2 Activity Diagram
+5.2.1 Activity Diagram Pembuatan Laporan oleh User
+Diagram berikut menggambarkan alur User dari login hingga laporan berhasil tersimpan. Jika akun
+tidak valid, User diminta login kembali. Jika data laporan belum lengkap, sistem menampilkan
+pesan kesalahan dan User memperbaiki isian sebelum mengirim ulang. Laporan yang valid
+disimpan dengan status Menunggu dan dicatat pada riwayat status.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 11
+
+===== PAGE 12 =====
+Gambar 5.2 Activity Diagram Pembuatan Laporan
+5.2.2 Activity Diagram Verifikasi dan Penanganan Laporan oleh Admin
+Admin memeriksa laporan masuk melalui dashboard. Laporan yang valid diverifikasi dan statusnya
+diperbarui bertahap (Diverifikasi, Diproses, Selesai), sedangkan laporan yang tidak valid diberi
+status Ditolak beserta catatan alasan. Sistem menyimpan status baru, mencatat riwayat status, dan
+mengirim notifikasi kepada User sehingga User dapat melihat perkembangan laporannya.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 12
+
+===== PAGE 13 =====
+Gambar 5.3 Activity Diagram Verifikasi dan Penanganan Laporan
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 13
+
+===== PAGE 14 =====
+BAB VI
+PERANCANGAN DATABASE
+6.1 Entity Relationship Diagram (ERD)
+Basis data Campus Service terdiri atas delapan tabel, melebihi ketentuan minimal enam tabel. Tabel
+laporan menjadi pusat relasi karena menghubungkan pengguna, fasilitas, dan kategori kerusakan
+serta menjadi induk bagi foto, verifikasi, riwayat status, dan notifikasi.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 14
+
+===== PAGE 15 =====
+Gambar 6.1 Entity Relationship Diagram Campus Service
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 15
+
+===== PAGE 16 =====
+Tabel 6.1 Relasi antartabel
+Relasi Kardinalitas Foreign Key Penjelasan
+users – laporan 1 : N laporan.user_id Satu pengguna dapat membuat
+banyak laporan.
+fasilitas – laporan 1 : N laporan.fasilitas_id Satu fasilitas dapat memiliki
+banyak laporan.
+kategori_kerusakan – laporan 1 : N laporan.kategori_id Satu kategori digunakan oleh
+banyak laporan.
+laporan – foto_laporan 1 : N foto_laporan.laporan_id Satu laporan dapat memiliki
+banyak foto.
+laporan – verifikasi_laporan 1 : N verifikasi_laporan.laporan_id Satu laporan dapat diverifikasi
+berkali-kali.
+users (Admin) – 1 : N verifikasi_laporan.admin_id Satu Admin dapat melakukan
+verifikasi_laporan banyak verifikasi.
+laporan – riwayat_status 1 : N riwayat_status.laporan_id Satu laporan memiliki banyak
+catatan riwayat status.
+users – notifikasi 1 : N notifikasi.user_id Satu pengguna menerima banyak
+notifikasi.
+laporan – notifikasi 1 : N notifikasi.laporan_id Satu laporan dapat memicu
+banyak notifikasi.
+6.2 Struktur Tabel
+Berikut rancangan struktur setiap tabel. Kolom Key berisi PK (Primary Key) atau FK (Foreign
+Key). Seluruh primary key bertipe BIGINT dengan auto increment. Nilai ENUM status adalah
+'Menunggu', 'Diverifikasi', 'Diproses', 'Selesai', 'Ditolak'.
+Tabel 6.2 Struktur tabel users
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik pengguna.
+nama VARCHAR(100) Nama lengkap.
+nim VARCHAR(20) NIM mahasiswa, unik; kosong
+untuk Admin.
+email VARCHAR(100) Email untuk login, unik.
+password VARCHAR(255) Kata sandi dalam bentuk hash.
+role ENUM('admin','user') Peran pengguna.
+foto_profil VARCHAR(255) Lokasi berkas foto profil
+(opsional).
+created_at TIMESTAMP Waktu akun dibuat.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 16
+
+===== PAGE 17 =====
+Tabel 6.3 Struktur tabel kategori_kerusakan
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik kategori.
+nama_kategori VARCHAR(100) Nama kategori kerusakan.
+deskripsi TEXT Penjelasan kategori.
+Tabel 6.4 Struktur tabel fasilitas
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik fasilitas.
+nama_fasilitas VARCHAR(150) Nama fasilitas.
+lokasi VARCHAR(150) Gedung, lantai, atau area.
+deskripsi TEXT Keterangan tambahan.
+Tabel 6.5 Struktur tabel laporan
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik laporan.
+user_id BIGINT FK users.id Pengguna pelapor.
+fasilitas_id BIGINT FK fasilitas.id Fasilitas yang rusak.
+kategori_id BIGINT FK kategori_kerusakan.id Kategori kerusakan.
+judul VARCHAR(150) Judul singkat laporan.
+deskripsi TEXT Uraian kerusakan.
+status ENUM('Menunggu','Diveri Status terkini; bawaan
+fikasi', 'Diproses','Selesai',' 'Menunggu'.
+Ditolak')
+created_at TIMESTAMP Waktu laporan dibuat.
+updated_at TIMESTAMP Waktu laporan terakhir diubah.
+Tabel 6.6 Struktur tabel foto_laporan
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik foto.
+laporan_id BIGINT FK laporan.id Laporan pemilik foto.
+path_foto VARCHAR(255) Lokasi berkas foto bukti.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 17
+
+===== PAGE 18 =====
+Tabel 6.7 Struktur tabel verifikasi_laporan
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik verifikasi.
+laporan_id BIGINT FK laporan.id Laporan yang diverifikasi.
+admin_id BIGINT FK users.id Admin yang memverifikasi.
+status_baru ENUM('Menunggu','Diveri Status yang ditetapkan.
+fikasi', 'Diproses','Selesai','
+Ditolak')
+catatan TEXT Catatan atau alasan Admin.
+created_at TIMESTAMP Waktu verifikasi.
+Tabel 6.8 Struktur tabel notifikasi
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik notifikasi.
+user_id BIGINT FK users.id Penerima notifikasi.
+laporan_id BIGINT FK laporan.id Laporan terkait.
+judul VARCHAR(150) Judul notifikasi.
+pesan TEXT Isi notifikasi.
+is_read BOOLEAN Penanda sudah dibaca; bawaan
+false.
+created_at TIMESTAMP Waktu notifikasi dibuat.
+Tabel 6.9 Struktur tabel riwayat_status
+Atribut Tipe Data Key Referensi Keterangan
+id BIGINT PK Identitas unik riwayat.
+laporan_id BIGINT FK laporan.id Laporan terkait.
+status ENUM('Menunggu','Diveri Status saat dicatat.
+fikasi', 'Diproses','Selesai','
+Ditolak')
+keterangan TEXT Keterangan perubahan.
+created_at TIMESTAMP Waktu perubahan.
+6.3 Aturan Integritas Data
+Aturan berikut diusulkan untuk menjaga konsistensi data dan dapat disesuaikan pada tahap
+implementasi.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 18
+
+===== PAGE 19 =====
+Tabel 6.10 Aturan penghapusan foreign key
+Foreign Key Referensi Aturan ON DELETE
+laporan.user_id users.id RESTRICT
+laporan.fasilitas_id fasilitas.id RESTRICT
+laporan.kategori_id kategori_kerusakan.id RESTRICT
+foto_laporan.laporan_id laporan.id CASCADE
+verifikasi_laporan.laporan_id laporan.id CASCADE
+verifikasi_laporan.admin_id users.id RESTRICT
+riwayat_status.laporan_id laporan.id CASCADE
+notifikasi.user_id users.id CASCADE
+notifikasi.laporan_id laporan.id CASCADE
+Selain itu, kolom email dan nim pada tabel users bersifat unik, dan indeks dapat ditambahkan pada
+kolom laporan.status, laporan.user_id, dan laporan.kategori_id untuk mempercepat pencarian dan
+filter.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 19
+
+===== PAGE 20 =====
+BAB VII
+PENUTUP
+7.1 Kesimpulan
+Dokumen ini memuat identifikasi permasalahan, deskripsi dan tujuan, analisis kebutuhan,
+penjelasan fitur, perancangan sistem (use case dan activity diagram), serta perancangan database
+(ERD dan struktur delapan tabel) untuk aplikasi Campus Service. Rancangan mencakup 12 fitur
+dengan dua jenis pengguna, yaitu Admin dan User, dan menggunakan Flutter, Laravel, serta
+MySQL sesuai ketentuan mini project.
+7.2 Rencana Tahap Implementasi
+1. Membuat migration, model, dan seeder Laravel berdasarkan struktur tabel pada Bab VI.
+2. Membangun REST API (autentikasi, laporan, fasilitas, kategori, verifikasi, notifikasi) dan
+mengujinya dengan Postman.
+3. Membangun antarmuka Flutter untuk User dan Admin serta menghubungkannya ke REST API.
+4. Melakukan pengujian fungsional dan perbaikan sebelum penyerahan akhir.
+Dokumen Perancangan Aplikasi Campus Service | Kelompok 1 | Mobile Programming 2026 20

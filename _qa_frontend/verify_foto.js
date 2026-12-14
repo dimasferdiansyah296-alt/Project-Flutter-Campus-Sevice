@@ -1,0 +1,139 @@
+// Verifikasi: foto profil & foto laporan tampil setelah perbaikan CORS.
+const { chromium } = require('playwright');
+const path = require('path');
+
+const BASE = 'http://127.0.0.1:8085/';
+const VP = { width: 412, height: 915 };
+const OUT = path.join(__dirname, 'shots');
+
+async function enableSemantics(page) {
+  for (let i = 0; i < 30; i++) {
+    const ready = await page.evaluate(() => {
+      const host = document.querySelector('flt-semantics-host');
+      if (!host) return false;
+      return host.querySelectorAll('input, [role], [flt-tappable]').length > 0;
+    });
+    if (ready) return true;
+    await page.evaluate(() => {
+      const ph = document.querySelector('flt-semantics-placeholder');
+      if (ph) ph.click();
+    });
+    await page.waitForTimeout(600);
+  }
+  return false;
+}
+
+async function waitText(page, t, ms = 15000) {
+  try {
+    await page.waitForFunction((s) => document.body.innerText.includes(s), t, { timeout: ms });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function fill(page, label, value) {
+  const el = page.locator(`input[aria-label="${label}"]`).first();
+  await el.waitFor({ state: 'visible', timeout: 20000 });
+  await el.click({ timeout: 8000 });
+  await el.pressSequentially(value, { delay: 18 });
+}
+
+async function login(page, email) {
+  await fill(page, 'Email', email);
+  await fill(page, 'Kata Sandi', 'password');
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click({ timeout: 8000 });
+  await page.waitForTimeout(4500);
+}
+
+async function tabIndex(page, name) {
+  return page
+    .evaluate((n) => {
+      const host = document.querySelector('flt-semantics-host');
+      if (!host) return -1;
+      const tabs = [...host.querySelectorAll('flt-semantics[role="tab"]')];
+      return tabs.findIndex((el) => (el.getAttribute('aria-label') || '').includes(n));
+    }, name)
+    .catch(() => -1);
+}
+
+async function gotoTab(page, name, marker) {
+  for (let i = 0; i < 8; i++) {
+    const idx = await tabIndex(page, name);
+    if (idx >= 0) {
+      try {
+        await page.locator('flt-semantics[role="tab"]').nth(idx).click({ timeout: 5000 });
+      } catch {}
+    }
+    await page.waitForTimeout(3500);
+    if (!marker) return true;
+    const ok = await page.evaluate((m) => document.body.innerText.includes(m), marker).catch(() => false);
+    if (ok) return true;
+    await enableSemantics(page);
+    await page.waitForTimeout(800);
+  }
+  return false;
+}
+
+async function openLaporan(page, keyword) {
+  const card = () => page.locator('flt-semantics[flt-tappable]').filter({ hasText: keyword }).first();
+  for (let i = 0; i < 8; i++) {
+    try {
+      await card().waitFor({ state: 'visible', timeout: 12000 });
+    } catch {}
+    if ((await card().count().catch(() => 0)) > 0) {
+      try {
+        await card().click({ timeout: 6000 });
+        await page.waitForFunction(() => document.body.innerText.includes('Riwayat Status'), { timeout: 20000 });
+        return true;
+      } catch {
+        if (await page.evaluate(() => document.body.innerText.includes('Riwayat Status'))) return true;
+        await page.goBack();
+        await page.waitForTimeout(1500);
+      }
+    }
+    await enableSemantics(page);
+    await page.waitForTimeout(1200);
+  }
+  return false;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: VP, deviceScaleFactor: 2 });
+  const page = await context.newPage();
+
+  const berkas = [];
+  page.on('response', (res) => {
+    if (res.url().includes('/api/berkas/')) {
+      berkas.push({ url: res.url().split('/api/berkas/')[1], status: res.status(), type: res.headers()['content-type'] });
+    }
+  });
+  page.on('requestfailed', (req) => {
+    if (req.url().includes('/api/berkas/')) console.log('REQUEST-FAILED', req.url(), req.failure() && req.failure().errorText);
+  });
+
+  await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await waitText(page, 'Masuk', 30000);
+  await enableSemantics(page);
+  await login(page, 'admin@campus.test');
+  await enableSemantics(page);
+
+  // 1) Profil admin -> foto profil
+  await gotoTab(page, 'Profil', 'Ubah Profil');
+  await page.waitForTimeout(4000);
+  await page.screenshot({ path: path.join(OUT, 'verify-profil-admin.png') });
+
+  // 2) Detail laporan -> foto bukti
+  await gotoTab(page, 'Laporan', 'Semua Laporan');
+  const opened = await openLaporan(page, 'Lampu');
+  await page.waitForTimeout(5000);
+  await page.screenshot({ path: path.join(OUT, 'verify-foto-admin.png') });
+
+  console.log('detail laporan dibuka:', opened);
+  console.log('respons /api/berkas/:', JSON.stringify(berkas, null, 2));
+
+  await context.close();
+  await browser.close();
+})();
